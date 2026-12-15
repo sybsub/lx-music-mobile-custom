@@ -1,9 +1,5 @@
 package cn.toside.music.mobile;
 
-import android.content.ComponentCallbacks2;
-import android.content.res.Configuration;
-
-import com.facebook.drawee.backends.pipeline.Fresco;
 import com.facebook.react.PackageList;
 import com.facebook.react.flipper.ReactNativeFlipper;
 import com.reactnativenavigation.NavigationApplication;
@@ -78,37 +74,5 @@ public class MainApplication extends NavigationApplication {
       DefaultNewArchitectureEntryPoint.load();
     }
     ReactNativeFlipper.initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-
-    // 系统内存紧张时主动释放 Fresco 图片内存缓存，避免被系统直接杀进程。
-    // 磁盘缓存不清，回看时从磁盘重新解码即可，不影响功能。
-    registerComponentCallbacks(new ComponentCallbacks2() {
-      @Override
-      public void onTrimMemory(int level) {
-        // 前台内存紧张(LOW/CRITICAL) 或 应用进入后台(BACKGROUND/MODERATE/COMPLETE) 时清理
-        if ((level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW &&
-             level <= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) ||
-            level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) {
-          clearFrescoMemoryCache();
-        }
-      }
-
-      @Override
-      public void onLowMemory() {
-        clearFrescoMemoryCache();
-      }
-
-      @Override
-      public void onConfigurationChanged(Configuration newConfig) {}
-    });
-  }
-
-  private void clearFrescoMemoryCache() {
-    try {
-      if (Fresco.hasBeenInitialized()) {
-        Fresco.getImagePipeline().clearMemoryCaches();
-      }
-    } catch (Exception ignored) {
-      // Fresco 尚未初始化或已释放时忽略，避免影响应用运行
-    }
   }
 }

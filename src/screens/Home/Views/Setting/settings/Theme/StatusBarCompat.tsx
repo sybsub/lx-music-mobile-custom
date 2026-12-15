@@ -12,7 +12,8 @@ import { isStatusBarCompatAvailable } from '@/utils/nativeModules/statusBarCompa
 
 const LIST = [
   { mode: 'auto', name: 'setting_theme_statusbar_auto' },
-  { mode: 'darkIcons', name: 'setting_theme_statusbar_dark_icons' },
+  { mode: 'darkIcons', name: 'setting_theme_statusbar_dark_icons1' },
+  { mode: 'darkIcons2', name: 'setting_theme_statusbar_dark_icons2' },
   { mode: 'darkBg', name: 'setting_theme_statusbar_dark_bg' },
 ] as const
 

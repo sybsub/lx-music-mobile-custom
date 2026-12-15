@@ -2,7 +2,7 @@ import { NativeModules, Platform } from 'react-native'
 
 const { StatusBarCompat } = NativeModules
 
-export type StatusBarCompatMode = 'auto' | 'darkIcons' | 'darkBg'
+export type StatusBarCompatMode = 'auto' | 'darkIcons' | 'darkIcons2' | 'darkBg'
 
 /**
  * 是否启用状态栏兼容逻辑。
@@ -17,7 +17,8 @@ export const isStatusBarCompatAvailable = (): boolean => {
 /**
  * 调用原生状态栏兼容逻辑（仅写入图标深色 flag，不触碰状态栏背景色）。
  * - auto：清掉本模块加过的深色图标 flag，交回 RN 自身逻辑
- * - darkIcons：强行让图标变深（低版本车机靠 flag 位 + ROM 私有接口）
+ * - darkIcons：深色图标1，0x08 legacy flag（GKUI 等高德车机 ROM 识别）
+ * - darkIcons2：深色图标2，标准 SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (0x2000)
  * - darkBg：图标保持浅色，深色状态栏底色由 RN 的 StatusBar 组件设置
  * isDark 为当前是否暗色主题。
  */

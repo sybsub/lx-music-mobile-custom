@@ -82,10 +82,11 @@ declare global {
       /**
        * 状态栏图标/背景兼容模式（主要针对 Android 5.x 车机）：
        * auto = 跟随系统，低版本上图标为白色（原行为）；
-       * darkIcons = 强行让状态栏图标变深，适配亮色主题白底；
+       * darkIcons = 深色图标1，用 0x08 legacy flag（GKUI 等高德车机 ROM 识别）；
+       * darkIcons2 = 深色图标2，用标准 SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (0x2000)；
        * darkBg = 状态栏填深色底 + 白色图标，兜底方案。
        */
-      'common.statusBarCompat': 'auto' | 'darkIcons' | 'darkBg'
+      'common.statusBarCompat': 'auto' | 'darkIcons' | 'darkIcons2' | 'darkBg'
 
       /**
        * 主题id

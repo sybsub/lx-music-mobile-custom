@@ -740,7 +740,8 @@
   "setting_basic_theme_unify_player_bar_tip": "Off keeps the player bar on its own solid background. On makes it transparent and removes its shadow so it blends with the page background above. Text contrast will vary with bright or dark backgrounds.",
   "setting_theme_statusbar_title": "Status bar icon style (Android)",
   "setting_theme_statusbar_auto": "Follow system",
-  "setting_theme_statusbar_dark_icons": "Dark icons",
+  "setting_theme_statusbar_dark_icons1": "Dark icons 1",
+  "setting_theme_statusbar_dark_icons2": "Dark icons 2",
   "setting_theme_statusbar_dark_bg": "Dark background",
-  "setting_theme_statusbar_tip": "On Android 5.x head units, if status bar icons stay white and unreadable on a light theme, choose Dark icons to make them black. If that has no effect, choose Dark background for a dark bar with white icons. Phones and newer Android versions can keep Follow system."
+  "setting_theme_statusbar_tip": "On Android 5.x head units, if status bar icons stay white and unreadable on a light theme, choose Dark icons 1 (0x08, AutoROM) or Dark icons 2 (0x2000 standard) to make them black - pick either one. If neither works, choose Dark background for a dark bar with white icons. Phones and newer Android versions can keep Follow system."
 }

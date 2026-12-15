@@ -740,7 +740,8 @@
   "setting_basic_theme_unify_player_bar_tip": "關閉時播放列維持獨立的純色底；開啟後播放列背景透明、不再有懸浮陰影，與上方頁面背景連成一體。背景圖片較亮或較暗時，播放列文字的對比度會隨背景變化。",
   "setting_theme_statusbar_title": "狀態欄圖示樣式（安卓）",
   "setting_theme_statusbar_auto": "跟隨系統",
-  "setting_theme_statusbar_dark_icons": "深色圖示",
+  "setting_theme_statusbar_dark_icons1": "深色圖示1",
+  "setting_theme_statusbar_dark_icons2": "深色圖示2",
   "setting_theme_statusbar_dark_bg": "深色底色",
-  "setting_theme_statusbar_tip": "車機安卓5.x在亮色主題下若狀態欄圖示是白色看不清，可選「深色圖示」讓圖示變黑；若無效再選「深色底色」用深色狀態欄配白色圖示。手機和高版本系統保持「跟隨系統」即可。"
+  "setting_theme_statusbar_tip": "車機安卓5.x在亮色主題下若狀態欄圖示是白色看不清，可選「深色圖示1」(0x08，高德車機ROM)或「深色圖示2」(0x2000 標準位)讓圖示變黑，兩者選其一即可；若都無效再選「深色底色」用深色狀態欄配白色圖示。手機和高版本系統保持「跟隨系統」即可。"
 }
