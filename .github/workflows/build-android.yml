@@ -75,7 +75,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag || format('v{0}-build{1}', '1.9.4', github.run_number) }}
-          name: ${{ inputs.tag || format('v1.9.4 build #{0}', github.run_number) }}
+          tag_name: "${{ inputs.tag || format('v{0}-build{1}', '1.9.4', github.run_number) }}"
+          name: "${{ inputs.tag || format('v1.9.4 build {0}', github.run_number) }}"
           files: android/app/build/outputs/apk/release/*.apk
           generate_release_notes: true
