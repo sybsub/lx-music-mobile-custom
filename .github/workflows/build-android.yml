@@ -62,7 +62,9 @@ jobs:
         working-directory: android
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
 
       - name: Verify APKs
         id: apks
