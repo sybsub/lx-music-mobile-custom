@@ -6,6 +6,7 @@ import { View, type ViewProps, StyleSheet, Image as FastImage } from 'react-nati
 // import FastImage, { type FastImageProps } from 'react-native-fast-image'
 import Text from './Text'
 import { useLayout } from '@/utils/hooks'
+import { getCompat } from '@/config/compat'
 // export type { OnLoadEvent } from 'react-native-fast-image'
 
 export interface ImageProps extends ViewProps {
@@ -35,6 +36,10 @@ const EmptyPic = memo(({ style, nativeID }: { style: ImageProps['style'], native
 })
 
 const Image = memo(({ url, cache, resizeMode = 'cover', style, onError, nativeID }: ImageProps) => {
+  // 全局封面降采样解码开关：从冷启动快照读取，运行中切换设置不影响本进程，
+  // 重启后生效。歌曲封面控件只有 34px，音源却常给 800~3000px 原图；开启 resize
+  // 后 Fresco 在解码阶段就按控件尺寸缩小，避免全尺寸 bitmap 上传 GPU 撑爆显存。
+  const imageResizeMethod: 'resize' | 'auto' = getCompat().resizeCover ? 'resize' : 'auto'
   const [isError, setError] = useState(false)
   const handleError = useCallback(() => {
     setError(true)
@@ -63,6 +68,7 @@ const Image = memo(({ url, cache, resizeMode = 'cover', style, onError, nativeID
             }}
             onError={handleError}
             resizeMode={resizeMode}
+            resizeMethod={imageResizeMethod}
             nativeID={nativeID}
           />
         )

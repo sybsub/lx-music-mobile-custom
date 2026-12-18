@@ -90,8 +90,16 @@ const defaultSetting: LX.AppSetting = {
   'theme.fontShadow': false,
   // 默认仍显示主题图片；万一低配车机还卡，用户在主题页一键开启纯色背景
   'theme.lowApiSolidBackground': false,
+  // 低版本车机切主题会触发全树重建、老 GPU 纹理层层累积导致卡死。
+  // 开启后切主题只记录选择，重启应用才真正生效。与设备绑定，不进备份。
+  'theme.lowApiDeferThemeApply': true,
   // 默认保持播放栏原有的纯色不透明底，开启后才与页面背景连成一体
   'theme.unifyPlayerBar': false,
+
+  // 低配兼容开关：首次安装时按设备 API 决定默认值（API<=22 开，高版本关），
+  // 之后由用户设置决定，可在主题设置页手动关闭。切换需重启应用生效，不进设置备份。
+  'compat.flatCoverCell': isLowApiDevice(),
+  'compat.resizeCover': isLowApiDevice(),
 }
 
 

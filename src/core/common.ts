@@ -10,6 +10,7 @@ import commonActions from '@/store/common/action'
 import commonState, { type InitState as CommonStateType } from '@/store/common/state'
 
 import { storageDataPrefix } from '@/config/constant'
+import { freezeCompat } from '@/config/compat'
 import { saveData } from '@/plugins/storage'
 import { throttle } from '@/utils/common'
 import { getSelectedManagedFolder, saveFontSize, saveViewPrevState, setSelectedManagedFolder } from '@/utils/data'
@@ -28,6 +29,8 @@ const throttleSaveSetting = throttle(() => {
 export const initSetting = async() => {
   const setting = (await initAppSetting()).setting
   settingActions.updateSetting(setting)
+  // 兼容开关只在此处锁定一次；运行期切换设置不会改变当前进程行为，重启后才生效
+  freezeCompat(setting)
   return setting
 }
 

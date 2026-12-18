@@ -9,15 +9,21 @@ import { useTheme } from '@/store/theme/hook'
 import Image from '@/components/common/Image'
 
 const gap = scaleSizeW(15)
-export default memo(({ item, index, width, showSource, onPress }: {
+export default memo(({ item, index, width, showSource, onPress, flatCell }: {
   item: ListInfoItem
   index: number
   showSource: boolean
   width: number
+  flatCell?: boolean
   onPress: (item: ListInfoItem, index: number) => void
 }) => {
   const theme = useTheme()
   const itemWidth = width - gap
+  // 关闭圆角裁切与投影，避免老 GPU 为每个 cell 建离屏层。
+  // 由设置开关控制（冷启动快照），关闭开关时保持原样。
+  const imgBoxStyle = flatCell
+    ? { ...styles.listItemImg, borderRadius: 0, overflow: 'visible' as const, elevation: 0, shadowColor: 'transparent', shadowOpacity: 0 }
+    : styles.listItemImg
   const handlePress = () => {
     onPress(item, index)
   }
@@ -25,9 +31,9 @@ export default memo(({ item, index, width, showSource, onPress }: {
     item.source
       ? (
           <View style={{ ...styles.listItem, width: itemWidth }}>
-            <View style={{ ...styles.listItemImg, backgroundColor: theme['c-content-background'] }}>
+            <View style={{ ...imgBoxStyle, backgroundColor: theme['c-content-background'] }}>
               <TouchableOpacity activeOpacity={0.5} onPress={handlePress}>
-                <Image url={item.img} nativeID={`${NAV_SHEAR_NATIVE_IDS.songlistDetail_pic}_from_${item.id}`} style={{ width: itemWidth, height: itemWidth, borderRadius: 4 }} />
+                <Image url={item.img} nativeID={`${NAV_SHEAR_NATIVE_IDS.songlistDetail_pic}_from_${item.id}`} style={{ width: itemWidth, height: itemWidth, borderRadius: flatCell ? 0 : 4 }} />
                 { showSource ? <Text style={styles.sourceLabel} size={9} color="#fff" >{item.source}</Text> : null }
               </TouchableOpacity>
             </View>

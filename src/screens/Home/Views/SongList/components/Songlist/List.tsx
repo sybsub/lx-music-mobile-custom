@@ -9,6 +9,7 @@ import { useTheme } from '@/store/theme/hook'
 import { useI18n } from '@/lang'
 import { scaleSizeW } from '@/utils/pixelRatio'
 import { createStyle } from '@/utils/tools'
+import { getCompat } from '@/config/compat'
 import Text from '@/components/common/Text'
 
 type FlatListType = FlatListProps<ListInfoItem>
@@ -36,6 +37,10 @@ export default forwardRef<ListType, ListProps>(({ onRefresh, onLoadMore, onOpenD
   const [status, setStatus] = useState<Status>('idle')
   const { onLayout, width } = useLayout()
   const theme = useTheme()
+  // 歌单广场封面去圆角/去阴影：由设置开关控制，读取冷启动快照，
+  // 运行中切换只写设置，重启后才生效。老 GPU 会为每个带 elevation 阴影、
+  // 圆角裁切的封面 cell 分配独立离屏 FBO，几十上百个叠加会把 GL mtrack 推到数百 MB。
+  const flatCell = getCompat().flatCoverCell
   // console.log('render songlist')
 
   useImperativeHandle(ref, () => ({
@@ -60,6 +65,7 @@ export default forwardRef<ListType, ListProps>(({ onRefresh, onLoadMore, onOpenD
       index={index}
       width={rowInfo.width}
       showSource={showSource}
+      flatCell={flatCell}
       onPress={onOpenDetail}
     />
   )

@@ -19,7 +19,9 @@ export default async(setting: LX.AppSetting) => {
   }
 
   await initCustomThemes()
-  applyTheme(await getTheme())
+  // 冷启动强制应用：低配车机上运行时的主题切换被延迟到重启，这里必须放行
+  // 才能让重启后真正生效。自动主题的系统深浅色回调仍走正常拦截。
+  applyTheme(await getTheme(), true)
 
   global.state_event.on('themeUpdated', (theme) => {
     StatusBar.setBarStyle(theme.isDark ? 'light-content' : 'dark-content')

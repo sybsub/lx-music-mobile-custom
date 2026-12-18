@@ -38,19 +38,19 @@ const StatusBar = function() {
       }, 150))
     }
 
-    if (resumeCount > 0) {
-      // 回到前台：恢复 RN 侧的状态栏底色/透明/图标样式，再覆盖原生深色图标 flag。
-      // 低版本车机较慢，RNN / 系统可能在 resume 之后再改一次状态栏，
-      // 因此分两次应用（200ms / 600ms），保证最终状态正确。
-      const applyOnResume = () => {
-        RNStatusBar.setBackgroundColor(bgColor, false)
-        RNStatusBar.setTranslucent(translucent)
-        RNStatusBar.setBarStyle(barStyle, false)
-        if (compatAvailable) setStatusBarCompat(compatMode, isDark)
-      }
-      timers.push(setTimeout(applyOnResume, 200))
-      timers.push(setTimeout(applyOnResume, 600))
+    // 重放 RN 侧的状态栏底色/透明/图标样式，再覆盖原生深色图标 flag。
+    // 触发时机不止「回到前台」：push 新页面（如歌单歌曲列表）时，本组件是随新页面
+    // 才挂载的，RNN 会在转场结束后再次写状态栏，把透明底冲成纯黑、深色图标位被清掉，
+    // 表现为状态栏纯黑且看不到任何文本图标。挂载时同样要延后重放。
+    // 低版本车机较慢，分两次应用（200ms / 600ms），保证最终状态正确。
+    const applyStatus = () => {
+      RNStatusBar.setBackgroundColor(bgColor, false)
+      RNStatusBar.setTranslucent(translucent)
+      RNStatusBar.setBarStyle(barStyle, false)
+      if (compatAvailable) setStatusBarCompat(compatMode, isDark)
     }
+    timers.push(setTimeout(applyStatus, 200))
+    timers.push(setTimeout(applyStatus, 600))
 
     return () => {
       timers.forEach(clearTimeout)

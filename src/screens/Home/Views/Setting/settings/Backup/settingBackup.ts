@@ -52,6 +52,8 @@ const SETTING_BACKUP_KEYS: Array<keyof LX.AppSetting> = [
   // 音质与播放内核都不跟随备份：手机上的无损档导入到低版本车机后，
   // Media3 无法解码 FLAC/WAV，会直接导致在线歌曲播放失败。
   // 这两个键由设备本地设置决定，导出时也一并忽略。
+  // compat.flatCoverCell / compat.resizeCover 同样按首次安装时的设备 API 决定默认值，
+  // 属于设备绑定开关，也不写入备份，避免从手机导入到车机后覆盖车机的兼容配置。
   // lyric_desktop
   'desktopLyric.enable',
   'desktopLyric.isLock',

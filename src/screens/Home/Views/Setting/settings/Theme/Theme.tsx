@@ -145,6 +145,57 @@ const SolidBackgroundOption = () => {
   )
 }
 
+/** 歌单广场封面去圆角/去阴影：不限系统版本，冷启动快照，重启后生效 */
+const FlatCoverCellOption = () => {
+  const t = useI18n()
+  const checked = useSettingValue('compat.flatCoverCell')
+  return (
+    <View style={styles.option}>
+      <CheckBox
+        check={checked}
+        label={t('compat_flat_cover_cell')}
+        onChange={(value: boolean) => {
+          updateSetting({ 'compat.flatCoverCell': value })
+        }} />
+      <Text style={styles.optionTip} size={11}>{t('compat_flat_cover_cell_tip')}</Text>
+    </View>
+  )
+}
+
+/** 全局封面降采样解码：不限系统版本，冷启动快照，重启后生效 */
+const ResizeCoverOption = () => {
+  const t = useI18n()
+  const checked = useSettingValue('compat.resizeCover')
+  return (
+    <View style={styles.option}>
+      <CheckBox
+        check={checked}
+        label={t('compat_resize_cover')}
+        onChange={(value: boolean) => {
+          updateSetting({ 'compat.resizeCover': value })
+        }} />
+      <Text style={styles.optionTip} size={11}>{t('compat_resize_cover_tip')}</Text>
+    </View>
+  )
+}
+
+/** 低版本兜底：切主题只记录、重启后生效，避开全树重建导致的显存累积 */
+const DeferApplyOption = () => {
+  const t = useI18n()
+  const checked = useSettingValue('theme.lowApiDeferThemeApply')
+  return (
+    <View style={styles.option}>
+      <CheckBox
+        check={checked}
+        label={t('theme_defer_apply')}
+        onChange={(value: boolean) => {
+          updateSetting({ 'theme.lowApiDeferThemeApply': value })
+        }} />
+      <Text style={styles.optionTip} size={11}>{t('theme_defer_apply_tip')}</Text>
+    </View>
+  )
+}
+
 interface ThemeInfo {
   themes: Readonly<LocalTheme[]>
   userThemes: LX.Theme[]
@@ -234,8 +285,11 @@ export default memo(() => {
         {showAll ? <AddThemeItem onPress={handleAdd} /> : null}
       </View>
       {showAll ? null : <MoreBtn onPress={() => { setShowAll(true) }} />}
-      {LOW_API ? <SolidBackgroundOption /> : null}
       <Text style={styles.themeTip} size={11}>{t('theme_custom_no_backup_tip')}</Text>
+      <FlatCoverCellOption />
+      <ResizeCoverOption />
+      {LOW_API ? <DeferApplyOption /> : null}
+      {LOW_API ? <SolidBackgroundOption /> : null}
     </SubTitle>
   )
 })
